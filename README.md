@@ -2,13 +2,13 @@
   <img src="images/SIR-Transformer.png" alt="SIR-Transformer framework" width="100%">
 </p>
 
-<h1 align="center">SIR-Transformer</h1>
+<h1>SIR-Transformer</h1>
 
-<p align="center">
+<p>
   <strong>Language-Guided Semantic Interaction Reasoning for Pedestrian Trajectory Prediction</strong>
 </p>
 
-<p align="center">
+<p>
   🚧 <strong>Code coming soon.</strong>
 </p>
 
