@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/sir-transformer-cover.png" alt="SIR-Transformer cover" width="100%">
+  <img src="images/sir-transformer-cover.png" alt="SIR-Transformer cover" width="100%">
 </p>
 
 <h1 align="center">SIR-Transformer</h1>
@@ -77,9 +77,6 @@ This repository is currently under preparation. Selected reproducibility materia
 
 Citation information will be added when the paper or preprint becomes publicly available.
 
-## Acknowledgements
-
-The organization and implementation of this project draw inspiration from [SocialCircle](https://github.com/cocoon2wong/SocialCircle). We thank its authors for making their work publicly available.
 
 ## License
 
