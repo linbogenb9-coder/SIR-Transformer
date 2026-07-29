@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/sir-transformer-cover.png" alt="SIR-Transformer cover" width="100%">
+  <img src="images/sir-transformer.png" alt="SIR-Transformerr" width="100%">
 </p>
 
 <h1 align="center">SIR-Transformer</h1>
