@@ -1,0 +1,35 @@
+{
+  "schema_version": "selector_v1",
+  "candidate_original_agent_ids": [
+    10,
+    20,
+    30
+  ],
+  "selected_original_agent_ids": [
+    10,
+    30
+  ],
+  "decisions": [
+    {
+      "agent_id": 10,
+      "keep": true,
+      "influence_type": "primary",
+      "confidence": 1.0,
+      "reason": "Primary pedestrian is always retained."
+    },
+    {
+      "agent_id": 20,
+      "keep": false,
+      "influence_type": "none",
+      "confidence": 0.8,
+      "reason": "Weak relation and no global influence."
+    },
+    {
+      "agent_id": 30,
+      "keep": true,
+      "influence_type": "indirect",
+      "confidence": 0.7,
+      "reason": "Indirectly affects the primary through group context."
+    }
+  ]
+}

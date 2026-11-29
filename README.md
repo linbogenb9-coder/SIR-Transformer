@@ -4,74 +4,54 @@
 
 <h1>SIR-Transformer</h1>
 
-<p>
-  <strong>Language-Guided Semantic Interaction Reasoning for Pedestrian Trajectory Prediction</strong>
-</p>
-
-<p>
-  🚧 <strong>Code coming soon.</strong>
-</p>
+**Language-Guided Semantic Interaction Reasoning for Pedestrian Trajectory Prediction**
 
 ## Overview
 
-SIR-Transformer is a language-guided semantic interaction reasoning framework for pedestrian trajectory prediction. It introduces structured semantic priors into a numerical trajectory predictor to jointly model individual motion patterns and socially meaningful interactions.
+SIR-Transformer combines motion evidence with language-guided semantic reasoning to identify behaviorally relevant neighbors and model their interactions. The physical–semantic interaction filtering mechanism combines physics-aware candidate selection with language-guided relevance assessment. Motion and social semantics guide a numerical trajectory predictor, whose relation-aware encoder models the distinct influences of retained neighbors.
 
-The framework first constructs a target-centered candidate neighborhood from observed trajectories. A frozen large language model is then used offline to transform trajectory-derived evidence into per-agent motion priors and pairwise social relation priors with confidence scores. These semantic priors are cached and integrated with continuous trajectory representations through the Individual Semantic Motion Transformer (ISMT), Relation Adapter, and Relation-aware Social Motion Transformer (RSMT).
+The language model supplies semantic priors and filtering decisions. It does not directly decode future trajectory coordinates.
 
-The language model is not used to decode future coordinates and is not invoked during online inference.
+## Selected code release
 
-## Highlights
+This repository provides selected semantic interfaces and validation utilities from the project. The full prediction backbone, complete training and inference pipelines, trained weights, datasets, and generated semantic caches are not included in this release.
 
-- **Target-centered interaction reasoning:** Candidate neighborhoods provide a compact interaction space for semantic reasoning.
-- **Offline language priors:** A frozen LLM generates structured motion and social relation priors before model training and inference.
-- **Explicit motion semantics:** Motion priors describe speed state, speed trend, and direction state.
-- **Explicit social relations:** Relation priors cover `none`, `parallel`, `following`, `approaching`, and `collision risk`.
-- **Relation-aware prediction:** ISMT, the Relation Adapter, and RSMT combine semantic priors with continuous trajectory and geometric representations.
-- **Efficient deployment:** Cached priors preserve the online efficiency of a numerical trajectory predictor.
+| File | Contents |
+| --- | --- |
+| `motion_vocab.py` | Motion-state vocabulary and index mappings |
+| `llm_selector_schema.py` | Interaction-filtering schema and consistency checks |
+| `schemas/motion-social.schema.json` | Structured motion and social relation response format |
+| `schemas/interaction-filtering.schema.json` | Candidate retention decision format |
+| `validate_semantics.py` | JSON/JSONL validation command |
+| `examples/` | Small synthetic response examples |
+| `tests/` | Dataset-free validation tests |
 
-## Framework
+The JSON schemas are exported from the current project implementation. The examples are synthetic format demonstrations and are not experimental data or model predictions.
 
-The SIR-Transformer pipeline consists of four main stages:
+## Semantic interfaces
 
-1. **Trajectory and kinematic cue encoding**
-2. **Target-centered candidate neighborhood construction**
-3. **Offline language-guided semantic prior generation**
-4. **Relation-aware trajectory prediction**
+Motion states describe speed state, speed trend, and direction state. The canonical social relation labels are `none`, `parallel`, `following`, `approaching`, and `collision_risk`. The motion/social response schema also accepts the legacy `group_walking` label for compatibility.
 
-The prediction module follows:
+Filtering records contain the candidate agent IDs, selected agent IDs, and one decision per candidate. The first candidate is the target pedestrian and must remain selected first. The selector validator checks duplicate IDs, candidate coverage, selected-agent consistency, confidence values, and the target-retention constraint.
 
-```text
-Observed trajectories
-        ↓
-Candidate neighborhood
-        ↓
-Offline motion and relation priors
-        ↓
-ISMT → Relation Adapter → RSMT
-        ↓
-Future pedestrian trajectories
+Motion/social validation checks the JSON schema. It does not evaluate whether a relation is physically correct or useful for trajectory prediction. These utilities do not perform LLM reasoning or trajectory prediction.
+
+## Quick start
+
+The released utilities require Python 3.9 or later and `jsonschema`. PyTorch, a GPU, an API key, and trajectory datasets are not required.
+
+```bash
+python -m pip install -r requirements.txt
+python validate_semantics.py --kind semantics --input examples/motion-social.json
+python validate_semantics.py --kind filtering --input examples/interaction-filtering.json
+python -m unittest discover -s tests -v
 ```
+
+To check multiple responses, provide a `.jsonl` or `.ndjson` file containing one JSON object per line. Invalid or empty input returns a nonzero exit status.
 
 ## Benchmarks
 
-The framework is evaluated on:
-
-- ETH-UCY
-- Stanford Drone Dataset (SDD)
-- NBA trajectory dataset
-
-Only observed trajectory coordinates are used as model input.
-
-## Repository Status
-
-This repository is currently under preparation. Selected reproducibility materials will be released progressively, including:
-
-- Core model interfaces and evaluation utilities
-- Dataset preprocessing instructions
-- Configuration files
-- Environment and dependency specifications
-- Example semantic-prior schemas
-- Minimal reproducibility instructions
+The accompanying work studies pedestrian trajectory prediction on ETH–UCY, Stanford Drone Dataset (SDD), and NBA trajectories. This selected release is intended to document semantic interfaces; it does not provide an end-to-end benchmark reproduction package.
 
 ## Citation
 
@@ -79,4 +59,4 @@ Citation information will be added when the paper or preprint becomes publicly a
 
 ## License
 
-The source code has not yet been released. Licensing information will be provided with the code release and will comply with the licenses of all upstream components.
+See [LICENSE](LICENSE) for the existing GNU General Public License v3.0 terms. Dataset and external service terms are separate from this code release.

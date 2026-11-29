@@ -1,0 +1,143 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "selected_original_agent_ids",
+    "motion",
+    "relations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "stage1_v1"
+    },
+    "sample_id": {
+      "type": "string"
+    },
+    "sample_fingerprint": {
+      "type": "string"
+    },
+    "selector_signature": {
+      "type": "string"
+    },
+    "selected_original_agent_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "motion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_id",
+          "speed_state",
+          "speed_trend",
+          "direction_state"
+        ],
+        "properties": {
+          "agent_id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "speed_state": {
+            "enum": [
+              "stopping",
+              "walking_slow",
+              "walking_normal",
+              "walking_fast"
+            ]
+          },
+          "speed_trend": {
+            "enum": [
+              "steady",
+              "accelerating",
+              "decelerating"
+            ]
+          },
+          "direction_state": {
+            "enum": [
+              "moving_straight",
+              "turning_left",
+              "turning_right"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pair",
+          "relation",
+          "following_a_follows_b",
+          "following_b_follows_a"
+        ],
+        "properties": {
+          "pair": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "relation": {
+            "enum": [
+              "none",
+              "parallel",
+              "following",
+              "approaching",
+              "collision_risk",
+              "group_walking"
+            ]
+          },
+          "following_a_follows_b": {
+            "type": "boolean"
+          },
+          "following_b_follows_a": {
+            "type": "boolean"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    }
+  }
+}

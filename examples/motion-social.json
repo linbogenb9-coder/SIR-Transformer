@@ -1,0 +1,62 @@
+{
+  "schema_version": "stage1_v1",
+  "sample_id": "eth:train:demo",
+  "selected_original_agent_ids": [
+    10,
+    20,
+    30
+  ],
+  "motion": [
+    {
+      "agent_id": 10,
+      "speed_state": "stopping",
+      "speed_trend": "decelerating",
+      "direction_state": "moving_straight",
+      "confidence": 0.01
+    },
+    {
+      "agent_id": 20,
+      "speed_state": "walking_fast",
+      "speed_trend": "accelerating",
+      "direction_state": "turning_left",
+      "confidence": 0.6
+    },
+    {
+      "agent_id": 30,
+      "speed_state": "walking_normal",
+      "speed_trend": "steady",
+      "direction_state": "moving_straight"
+    }
+  ],
+  "relations": [
+    {
+      "pair": [
+        10,
+        20
+      ],
+      "relation": "group_walking",
+      "following_a_follows_b": false,
+      "following_b_follows_a": false,
+      "confidence": 0.4
+    },
+    {
+      "pair": [
+        10,
+        30
+      ],
+      "relation": "none",
+      "following_a_follows_b": true,
+      "following_b_follows_a": false,
+      "confidence": 0.2
+    },
+    {
+      "pair": [
+        20,
+        30
+      ],
+      "relation": "collision_risk",
+      "following_a_follows_b": false,
+      "following_b_follows_a": false
+    }
+  ]
+}

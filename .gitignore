@@ -216,3 +216,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research artifacts and credentials
+/data/
+/processed_datasets/
+/experiments/
+/outputs/
+/llm_cache/
+/paper/
+/paper_rewriting_output/
+/analysis/
+.env.*
+*.pem
+*.key
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.jsonl
+*.ndjson
+*.docx
+*.pdf
+*.zip
